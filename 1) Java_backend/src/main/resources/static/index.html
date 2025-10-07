@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer churn</title>
+</head>
+<body>
+    <h2>Customer List</h2>
+    <ul id="employeeList"></ul>
+
+    <script>
+        // Fetch from backend
+        fetch('http://localhost:8080/api/churn')
+            .then(response => response.json())
+            .then(data => {
+                const list = document.getElementById('employeeList');
+                data.forEach(emp => {
+                    const li = document.createElement('li');
+                    li.textContent = `ID: ${emp.customerID} Tenure: ${emp.tenure} Churn: ${emp.churn}`;
+                    list.appendChild(li);
+                });
+            })
+            .catch(error => console.error('Error:', error));
+    </script>
+</body>
+</html>
